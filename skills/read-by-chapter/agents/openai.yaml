@@ -1,0 +1,7 @@
+interface:
+  display_name: "四大名著 · 按回伴读"
+  short_description: "按读完的回目查四大名著的人物与称呼，附原文出处，减少剧透"
+  brand_color: "#953827"
+  default_prompt: "用 $read-by-chapter 查一下《红楼梦》第二回里贾琏的妻子是谁。我刚读完第二回，请只说这一回已经交代的内容。"
+policy:
+  allow_implicit_invocation: true

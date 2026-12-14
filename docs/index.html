@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f7f3e9" />
+    <title>纸上山河 · 四大名著共读</title>
+    <meta
+      name="description"
+      content="从四大名著的原文出发，查称谓，看人物交集，沿着故事读懂人情。附白话回目、精读笔记与开源技能。"
+    />
+    <link rel="icon" href="art/seal.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <a href="#home" class="brand"
+          ><img src="art/seal.svg" alt="" />纸上山河</a
+        >
+        <nav>
+          <a href="#home">书架</a><a href="#notes">精读集</a
+          ><a href="#saved">摘抄<span id="count"></span></a
+          ><a href="#about">凡例</a
+          ><a class="git" href="https://github.com/lijundan/four-classics-skill"
+            >GitHub ↗</a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="app"><p>正在展开书卷…</p></main>
+    <footer class="wrap">
+      <span>纸上山河　·　AI 怪人拖把</span><a href="#about">底本及统计口径</a
+      ><a href="https://github.com/lijundan/four-classics-skill">开源项目 ↗</a>
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

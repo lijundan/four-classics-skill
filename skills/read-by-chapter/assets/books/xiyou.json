@@ -1,0 +1,118 @@
+{
+  "id": "xiyou",
+  "title": "西游记",
+  "edition": "西遊記",
+  "chapters": [
+    {
+      "number": 1,
+      "url": "https://zh.wikisource.org/wiki/西遊記/第001回",
+      "records": [
+        {
+          "person": "a",
+          "name": "孙悟空",
+          "aliases": [
+            "孫悟空",
+            "石猴",
+            "美猴王",
+            "悟空",
+            "猴王"
+          ],
+          "text": "花果山的石猴，被众猴推为美猴王。求学时祖师给他取名孙悟空。",
+          "scene": "祖师取名",
+          "anchor": "法名叫做"
+        },
+        {
+          "person": "b",
+          "name": "须菩提祖师",
+          "aliases": [
+            "須菩提祖師",
+            "菩提祖师",
+            "菩提祖師",
+            "祖师",
+            "祖師"
+          ],
+          "text": "在三星洞收下求道的美猴王，给他取了名字。",
+          "scene": "美猴王拜师",
+          "anchor": "須菩提祖師"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "url": "https://zh.wikisource.org/wiki/西遊記/第002回",
+      "records": [
+        {
+          "person": "a",
+          "name": "孙悟空",
+          "aliases": [],
+          "text": "在祖师门下学艺，选择学习地煞数的七十二般变化。",
+          "scene": "祖师让悟空选择",
+          "anchor": "七十二般變化"
+        },
+        {
+          "person": "c",
+          "name": "混世魔王",
+          "aliases": [],
+          "text": "悟空回山后，据众猴所说，来侵扰他们的妖魔自称混世魔王。",
+          "scene": "众猴向大王诉说",
+          "anchor": "自稱混世魔王"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "url": "https://zh.wikisource.org/wiki/西遊記/第003回",
+      "records": [
+        {
+          "person": "d",
+          "name": "敖广",
+          "aliases": [
+            "敖廣",
+            "东海龙王",
+            "東海龍王"
+          ],
+          "text": "东海龙王，在龙宫迎接来访的孙悟空。",
+          "scene": "东海迎客",
+          "anchor": "東海龍王敖廣"
+        },
+        {
+          "person": "e",
+          "name": "太白金星",
+          "aliases": [],
+          "text": "奉玉帝旨意下界招安，邀请孙悟空去天上。",
+          "scene": "金星传旨",
+          "anchor": "太白金星招安"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "url": "https://zh.wikisource.org/wiki/西遊記/第004回",
+      "records": [
+        {
+          "person": "a",
+          "name": "孙悟空",
+          "aliases": [
+            "弼马温",
+            "弼馬溫",
+            "齐天大圣",
+            "齊天大聖"
+          ],
+          "text": "玉帝先授他弼马温。回到花果山后，他又听从建议，称齐天大圣。",
+          "scene": "花果山议称号",
+          "anchor": "就做個齊天大聖"
+        },
+        {
+          "person": "f",
+          "name": "李天王",
+          "aliases": [
+            "托塔李天王"
+          ],
+          "text": "与哪吒三太子一同在玉帝面前请命。",
+          "scene": "天庭议事",
+          "anchor": "托塔李天王"
+        }
+      ]
+    }
+  ]
+}

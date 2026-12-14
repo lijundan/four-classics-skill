@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>四大名著 · 人物簿</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#332b22;background:#f4efe2;font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+main{max-width:730px;margin:0 auto;padding:28px 22px}
+header{display:flex;justify-content:space-between;align-items:center;border-top:4px double #a88a60;padding-top:15px;font:15px serif;letter-spacing:2px}
+header b{color:#953827;padding:5px 7px;border:1px solid;border-radius:4px}
+h1,h2{font-family:"Songti SC","STSong",serif;margin:8px 0 4px;letter-spacing:2px;line-height:1.4}
+h1{font-size:32px}h2{font-size:28px;color:#842f20}
+small,footer{display:block;color:#695e4f;font-size:14px}
+select,button,input{cursor:pointer;min-width:0;background:#fffdf6;color:#4b3826;font:inherit;border:1px solid #c8b99d;border-radius:5px;padding:7px 10px}
+select{width:100%;font-weight:600}input{cursor:text;flex:1}
+button:hover,select:hover{border-color:#953827}
+button[aria-pressed=true],form button{background:#913824;color:white;border-color:#913824}
+label{display:block;margin:14px 0 5px;font-size:14px;font-weight:600}
+nav,form{display:flex;gap:7px;margin:5px 0 12px}
+nav button{flex:1;padding:7px 0}
+article{background:#fffcf5;padding:16px 22px 21px;border:1px solid #d7c8ab;border-top:3px solid #953827;margin:18px 0;box-shadow:0 6px 14px #3b260609}
+p{margin:6px 0 10px}
+section+section{margin-top:16px;padding-top:14px;border-top:1px dashed #ccbb9b}
+a{color:#196a5e;font-size:14px;text-underline-offset:4px}
+#people{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 22px}
+#people button{font-size:14px}
+footer{border-top:1px solid #c8b99d;padding-top:12px}
+@media(max-width:410px){main{padding:14px}h1{font-size:27px}article{padding:12px}nav{font-size:14px}}
+</style>
+<main>
+<header>AI 怪人拖把 <b>试读本</b></header>
+<h1>四大名著 · 人物簿</h1>
+<small>按读完的回目查人。每部选录前四回，若只读到一半，请选上一回。</small>
+<label for="book">正在读哪本书？</label><select id="book"></select>
+<label id="progress">已完整读完</label><nav aria-labelledby="progress"></nav>
+<form><input type="search" autocomplete="off" placeholder="输入人名或完整称呼" aria-label="人名或称呼" required><button>查人物</button></form>
+<article aria-live="polite"></article>
+<b id="count"></b><div id="people"></div>
+<footer>人物簿只查已收录的称呼。原文链接会打开完整一回，站外导航可能含后文信息。数据内置，查询时无需联网。</footer>
+</main>
+<script>
+const [books, miss, ambiguous] = __READER_DATA__;
+const get = selector => document.querySelector(selector);
+const book = get('#book'), field = get('input'), box = get('article');
+function add(parent, tag, label) {
+  const node = document.createElement(tag);
+  node.textContent = label;
+  parent.append(node);
+  return node;
+}
+let progress = 1;
+function show(n, query) {
+  progress = n;
+  field.value = query.trim();
+  const cards = books[book.value][n-1];
+  const hits = cards.filter(card => card.terms.includes(field.value));
+  const match = hits.length === 1 ? hits[0] : null;
+  [...get('nav').children].forEach((b,i) => b.setAttribute('aria-pressed', i === n-1));
+  box.replaceChildren();
+  if (!match) {
+    add(box, 'small', '《' + book.value + '》 · 截至第 ' + n + ' 回');
+    add(box, 'p', !field.value ? '在下方点一个人物，或输入你想查的称呼。' : hits.length ? ambiguous : miss);
+  } else {
+    add(box, 'h2', match.title);
+    for (const fact of [...match.facts].reverse()) {
+      const section = add(box, 'section', '');
+      add(section, 'small', '第 ' + fact.chapter + ' 回 · ' + fact.scene);
+      add(section, 'p', fact.text);
+      const a = add(section, 'a', '回到原文「' + fact.anchor + '」 ↗');
+      a.href = fact.url;
+      a.target = '_blank';
+      a.rel = 'noreferrer';
+    }
+  }
+  get('#count').textContent = '已读范围内收录的 ' + cards.length + ' 位人物';
+  get('#people').replaceChildren();
+  for (const card of cards) {
+    const b = add(get('#people'), 'button', card.title);
+    b.onclick = () => show(n, card.title);
+    b.setAttribute('aria-pressed', card === match);
+  }
+}
+function reset() {
+  const nav = get('nav');
+  nav.replaceChildren();
+  books[book.value].forEach((_,i) => {
+    const b = add(nav, 'button', '第 ' + (i+1) + ' 回');
+    b.onclick = () => show(i+1, '');
+  });
+  show(1, '');
+}
+Object.keys(books).forEach(title => add(book, 'option', title));
+book.onchange = reset;
+get('form').onsubmit = e => { e.preventDefault(); show(progress, field.value); };
+reset();
+</script>
+</html>

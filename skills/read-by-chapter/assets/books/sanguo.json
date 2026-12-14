@@ -1,0 +1,147 @@
+{
+  "id": "sanguo",
+  "title": "三国演义",
+  "edition": "三國演義",
+  "chapters": [
+    {
+      "number": 1,
+      "url": "https://zh.wikisource.org/wiki/三國演義/第001回",
+      "records": [
+        {
+          "person": "a",
+          "name": "刘备",
+          "aliases": [
+            "劉備",
+            "玄德",
+            "刘玄德",
+            "劉玄德"
+          ],
+          "text": "字玄德，与关羽、张飞在桃园结义。",
+          "scene": "涿郡三人相识",
+          "anchor": "名備，字玄德"
+        },
+        {
+          "person": "b",
+          "name": "关羽",
+          "aliases": [
+            "關羽",
+            "云长",
+            "雲長",
+            "长生",
+            "長生",
+            "关云长",
+            "關雲長"
+          ],
+          "text": "他自报原字长生，后来改字云长。与刘备、张飞结义。",
+          "scene": "店里自报姓名",
+          "anchor": "後改雲長"
+        },
+        {
+          "person": "c",
+          "name": "张飞",
+          "aliases": [
+            "張飛",
+            "翼德",
+            "张翼德",
+            "張翼德"
+          ],
+          "text": "字翼德，家在涿郡。结识刘备后又遇到关羽。",
+          "scene": "张飞介绍自己",
+          "anchor": "名飛，字翼德"
+        },
+        {
+          "person": "d",
+          "name": "曹操",
+          "aliases": [
+            "孟德",
+            "曹孟德"
+          ],
+          "text": "字孟德，沛国谯郡人，出场时任骑都尉。",
+          "scene": "曹操出场",
+          "anchor": "名操，字孟德"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "url": "https://zh.wikisource.org/wiki/三國演義/第002回",
+      "records": [
+        {
+          "person": "a",
+          "name": "刘备",
+          "aliases": [],
+          "text": "获授安喜县尉，关羽和张飞随他到任。",
+          "scene": "赴任安喜",
+          "anchor": "安喜縣尉"
+        },
+        {
+          "person": "e",
+          "name": "何进",
+          "aliases": [
+            "何進",
+            "何国舅",
+            "何國舅"
+          ],
+          "text": "任大将军，灵帝病重时召他入宫商议后事。",
+          "scene": "灵帝召见何进",
+          "anchor": "大將軍何進"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "url": "https://zh.wikisource.org/wiki/三國演義/第003回",
+      "records": [
+        {
+          "person": "f",
+          "name": "吕布",
+          "aliases": [
+            "呂布",
+            "奉先",
+            "吕奉先",
+            "呂奉先"
+          ],
+          "text": "字奉先。先以丁原义子的身份出现，本回又拜董卓为义父。",
+          "scene": "吕布改投董卓",
+          "anchor": "布請拜為義父"
+        },
+        {
+          "person": "g",
+          "name": "丁原",
+          "aliases": [],
+          "text": "李儒向董卓介绍吕布时，称他是丁原的义子。",
+          "scene": "李儒介绍吕布",
+          "anchor": "丁原義兒"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "url": "https://zh.wikisource.org/wiki/三國演義/第004回",
+      "records": [
+        {
+          "person": "h",
+          "name": "陈宫",
+          "aliases": [
+            "陳宮",
+            "公台",
+            "公臺",
+            "陈公台",
+            "陳公臺"
+          ],
+          "text": "字公台，原任县令，决定随曹操离开。",
+          "scene": "县令向曹操自报姓名",
+          "anchor": "名宮，字公臺"
+        },
+        {
+          "person": "d",
+          "name": "曹操",
+          "aliases": [],
+          "text": "离开中牟时与陈宫同行。",
+          "scene": "陈宫与曹操同行",
+          "anchor": "陳宮收拾盤費"
+        }
+      ]
+    }
+  ]
+}
