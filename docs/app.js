@@ -65,9 +65,10 @@ function anchor(k, no, at) {
   return "#" + k + "/" + no + "/read" + (at == null ? "" : "/" + at);
 }
 function url(k, no, at) {
-  return location.href.split("#")[0] + anchor(k, no, at);
+  return "https://lijundan.github.io/four-classics-skill/" + anchor(k, no, at);
 }
 async function data(path) {
+  if (window.offlineBooks) return window.offlineBooks[path];
   const r = await fetch("data/" + path + ".json");
   if (!r.ok) throw Error("加载失败");
   return r.json();
@@ -200,7 +201,7 @@ function about() {
         );
       })
       .join("") +
-    '<h2>如何理解数字</h2><p>字数只计原字版正文的汉字，不计回目和标点。每单元拆取两句回目，作为事件线索，可能含比喻、倒叙或跨回预告。白话是回目意译，另选 25 处原句细读，观点供讨论。</p><p>按书用词表最长匹配人名、绰号、称谓。同一组别名算一个索引项，不同书分开计。共现指同一段匹配到两组词，按书去重。段落长短、名单和同名会影响结果。比如宝玉也能指玉石，行者也可能另有所指。它们无法证明两人见过面。</p><h2>把读法带走</h2><p><a href="download/classics-skills.zip">下载 27 份方法 Skill 与按回查表 Skill</a>　<a href="' +
+    '<h2>如何理解数字</h2><p>字数只计原字版正文的汉字，不计回目和标点。每单元拆取两句回目，作为事件线索，可能含比喻、倒叙或跨回预告。白话是回目意译，另选 25 处原句细读，观点供讨论。</p><p>按书用词表最长匹配人名、绰号、称谓。同一组别名算一个索引项，不同书分开计。共现指同一段匹配到两组词，按书去重。段落长短、名单和同名会影响结果。比如宝玉也能指玉石，行者也可能另有所指。它们无法证明两人见过面。</p><h2>把读法带走</h2><p><a href="download/reader.zip">下载四书离线阅读器</a>　电脑上解压后双击 HTML 即可。</p><p><a href="download/classics-skills.zip">下载 27 份方法 Skill 与按回查表 Skill</a>　<a href="' +
     repo +
     '/blob/main/docs/methods.md">操作目录 ↗</a></p><p>网站无需安装。随包另附的按回查表示例用维基文库版本，各取前四回，和本页的整书索引分开。<a href="' +
     repo +

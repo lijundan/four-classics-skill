@@ -1,6 +1,6 @@
 # 纸上山河 · 四大名著共读
 
-[打开在线书架](https://lijundan.github.io/four-classics-skill/) · [下载技能包](docs/download/classics-skills.zip?raw=1) · [9 阶段与 27 个方法](docs/methods.md) · [底本与数据字典](docs/editions.md)
+[打开在线书架](https://lijundan.github.io/four-classics-skill/) · [离线版，解压双击 HTML](https://lijundan.github.io/four-classics-skill/download/reader.zip) · [下载技能包](docs/download/classics-skills.zip?raw=1) · [9 阶段与 27 个方法](docs/methods.md) · [底本与数据字典](docs/editions.md)
 
 鲁达那么急的一个人，为什么肯坐在客店等两个时辰？去[第二回](https://lijundan.github.io/four-classics-skill/#shuihu/2/read/14)看这一段。本站把四部小说的指定电子本全部按回、段和回目上下句编成索引，每回都有白话导读和一个问题。原文可切换原字与简体。网站无广告、登录或模型调用。书架插画由 AI 绘制。
 
@@ -22,7 +22,7 @@
 
 ## 本地运行
 
-在仓库目录用 Python 3.10+ 运行 `python3 -m http.server 8000 --directory docs --bind 127.0.0.1`，浏览器访问 http://127.0.0.1:8000/ 。静态站点在 docs/，可直接用 GitHub Pages 部署。请勿用 file:// 打开依赖 JSON 的网站。
+电脑可直接打开解压后的纸上山河.html。若需从源码启动，在仓库目录用 Python 3.10+ 运行 `python3 -m http.server 8000 --directory docs --bind 127.0.0.1`，浏览器访问 http://127.0.0.1:8000/ 。静态站点在 docs/，可直接用 GitHub Pages 部署。请勿用 file:// 打开依赖 JSON 的网站。
 
 ## 独立的按回伴读样例
 

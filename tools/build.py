@@ -33,6 +33,31 @@ def archive(name, paths, relative_to, prefix=""):
             output.writestr(item, path.read_bytes(), compress_type=ZIP_DEFLATED)
 
 
+def offline():
+    """Create a self-contained reader without storing private file paths in shared notes."""
+    from base64 import b64encode
+    docs = ROOT / 'docs'
+    def asset(path, mime):
+        return 'data:' + mime + ';base64,' + b64encode((docs/path).read_bytes()).decode('ascii')
+    page = (docs/'index.html').read_text('utf-8')
+    css = (docs/'style.css').read_text('utf-8').replace('art/scroll.png',asset('art/scroll.png','image/png'))
+    javascript = (docs/'app.js').read_text('utf-8')
+    website = 'https://lijundan.github.io/four-classics-skill/'
+    javascript = javascript.replace('href="download/', 'href="' + website + 'download/')
+    payload = {key:json.loads((docs/'data'/(key+'.json')).read_text('utf-8'))
+               for key in ('catalog','honglou','shuihu','sanguo','xiyou')}
+    packed = json.dumps(payload, ensure_ascii=False, separators=(',',':')).replace('<',r'\u003c')
+    page = page.replace('art/seal.svg',asset('art/seal.svg','image/svg+xml'))
+    page = page.replace('<link rel="stylesheet" href="style.css" />','<style>'+css+'</style>')
+    page = page.replace('<script src="app.js" defer></script>', '')
+    page = page.replace('</body>','<script>window.offlineBooks='+packed+';</script><script>'+javascript+'</script></body>')
+    output = DIST / '纸上山河.html'
+    output.write_text(page,encoding='utf-8')
+    archive('reader.zip',[output],DIST)
+    if DIST == ROOT / 'dist':
+        (docs/'download/reader.zip').write_bytes((DIST/'reader.zip').read_bytes())
+
+
 def build():
     if (ROOT / "LICENSE").read_bytes() != (SKILL / "LICENSE").read_bytes():
         raise ValueError("技能包与仓库许可不一致")
@@ -50,16 +75,17 @@ def build():
     if DIST == ROOT / "dist":
         (ROOT / "docs/download").mkdir(exist_ok=True)
         (ROOT / "docs/download/classics-skills.zip").write_bytes((DIST / "classics-skills.zip").read_bytes())
+    offline()
     project.extend(methods)
     project.extend((ROOT / "tools").glob("*.py"))
     project.extend((ROOT / "tools/editions").glob("*.txt"))
     project.extend((ROOT / "tools/editions").glob("*.json"))
     project.extend(p for p in (ROOT / "docs").rglob("*") if p.suffix in
                    {".md", ".png", ".html", ".js", ".css", ".svg", ".json", ".zip"} or p.name == ".nojekyll")
-    project = list(set(project))
+    project = [f for f in set(project) if f.name != "reader.zip"]
     project.extend((ROOT / "tests").glob("test_*.py"))
     archive("four-classics-skill.zip", project + files + [READER], ROOT, "four-classics-skill/")
-    print("已生成 examples/index.html、dist/read-by-chapter.zip、dist/four-classics-skill.zip")
+    print("已生成示例页、技能包、离线阅读器和项目源码包")
 
 
 if __name__ == "__main__":
